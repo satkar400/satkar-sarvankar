@@ -1,0 +1,92 @@
+---
+const journey = [
+  {
+    period: '2025 — Present',
+    role: 'AI Systems Developer / Independent Researcher',
+    company: 'Self-Employed',
+    description: 'Focused on advanced Machine Learning, building custom recommender architectures, and developing Retrieval-Augmented Generation (RAG) pipelines.',
+    accent: 'neon-violet',
+    current: false,
+  },
+  {
+    period: '2024 — 2025',
+    role: 'IT Support',
+    company: 'Mobilestyx Consulting & Solutions',
+    description: 'Contributed to project management, scheduling and tracking, reducing delivery delays by 15%',
+    accent: 'neon-green',
+    current: false,
+  },
+  {
+    period: '2022 — 2023',
+    role: 'Project Intern',
+    company: 'Godrej & Boyce Mfg.',
+    description: 'Thesis - Improvement in quality of ultra cartridge sub-assembly using 10-step methodology',
+    accent: 'neon-pink',
+    current: false,
+  },
+];
+
+const accentColors: Record<string, string> = {
+  'neon-cyan': '#00f2fe',
+  'neon-violet': '#4facfe',
+  'neon-green': '#00ff94',
+  'neon-pink': '#ff00e5',
+};
+
+const accentBorder: Record<string, string> = {
+  'neon-cyan': 'border-neon-cyan/30 shadow-neon-cyan/20 hover:border-neon-cyan/60',
+  'neon-violet': 'border-neon-violet/30 shadow-neon-violet/20 hover:border-neon-violet/60',
+  'neon-green': 'border-neon-green/30 shadow-neon-green/20 hover:border-neon-green/60',
+  'neon-pink': 'border-neon-pink/30 shadow-neon-pink/20 hover:border-neon-pink/60',
+};
+
+const shadowHover: Record<string, string> = {
+  'neon-cyan': 'hover:shadow-neon-cyan/15',
+  'neon-violet': 'hover:shadow-neon-violet/15',
+  'neon-green': 'hover:shadow-neon-green/15',
+  'neon-pink': 'hover:shadow-neon-pink/15',
+};
+---
+
+<div class="relative mx-auto max-w-5xl px-6" style="perspective: 900px">
+  <!-- Dotted vertical line -->
+  <div class="pointer-events-none absolute top-0 bottom-0 left-8 sm:left-1/2 sm:-translate-x-px">
+    <div class="ml-px h-full w-0 border-l-2 border-dotted border-white/10" />
+  </div>
+
+  {
+    journey.map((entry, idx) => {
+      const isLeft = idx % 2 === 0;
+      const accentColor = accentColors[entry.accent];
+      const borderClass = accentBorder[entry.accent];
+      const shadowClass = shadowHover[entry.accent];
+
+      return (
+        <div
+          class={`relative mb-10 sm:mb-14 ${isLeft ? 'sm:pr-14' : 'sm:pl-14'} sm:w-1/2 ${isLeft ? 'sm:mr-auto' : 'sm:ml-auto'}`}
+          style="transform-style: preserve-3d"
+        >
+          <div
+            class={`group glass ml-16 cursor-default rounded-xl border border-white/5 p-5 transition-all duration-500 sm:ml-0 ${shadowClass} hover:-translate-y-1 hover:shadow-xl`}
+            style="transform: translateZ(0); transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;"
+            onmouseenter="this.style.transform='translateZ(18px) rotateY(-2deg)'"
+            onmouseleave="this.style.transform='translateZ(0) rotateY(0deg)'"
+          >
+            <span class="mb-1.5 inline-block cursor-default rounded-full bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-500 transition-all duration-300 group-hover:text-slate-300">
+              {entry.period}
+            </span>
+            <h3 class="mb-0.5 text-base font-semibold text-white transition-all duration-300" style={`color: ${entry.current ? accentColor : 'white'}`}>
+              {entry.role}
+            </h3>
+            <p class="mb-2 text-sm" style={`color: ${accentColor}99`}>
+              {entry.company}
+            </p>
+            <p class="text-xs leading-relaxed text-slate-400 transition-all duration-300 group-hover:text-slate-300">
+              {entry.description}
+            </p>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>

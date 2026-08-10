@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build Output
+dist/
+.output/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables / local settings
+.env
+.env.local
+
+# OS Generated Files
+.DS_Store
+Thumbs.db

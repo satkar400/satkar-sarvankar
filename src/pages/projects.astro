@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GlowTracker from '../components/GlowTracker.astro';
+import Header from '../components/Header.astro';
+import ProjectCard from '../components/ProjectCard';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+---
+
+<Layout
+  title="Projects — Satkar Sarvankar"
+  description="AI systems built for production. RAG pipelines, fine-tuning platforms, guardrail engines, and vector search tools."
+>
+  <GlowTracker />
+  <Header />
+  <main class="pt-6">
+    <section class="relative px-8 pt-14 pb-20 sm:pb-24 lg:px-12">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-16 text-center">
+          <span class="mb-4 inline-block cursor-default rounded-full bg-neon-cyan/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-neon-cyan ring-1 ring-neon-cyan/20 transition-all duration-300 hover:bg-neon-cyan/20">
+            Projects
+          </span>
+          <h2 class="text-gradient text-3xl font-bold tracking-tight sm:text-4xl">
+            AI Systems in Production
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-sm text-slate-400">
+            Each project includes measurable impact metrics — because AI engineering
+            isn't about demos, it's about results.
+          </p>
+        </div>
+        <div class="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2">
+          {
+            projects.map((project, idx) => (
+              <ProjectCard project={project} index={idx} client:load />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

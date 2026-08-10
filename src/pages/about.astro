@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GlowTracker from '../components/GlowTracker.astro';
+import Header from '../components/Header.astro';
+import About from '../components/About.astro';
+import JourneyTimeline from '../components/JourneyTimeline.astro';
+import SkillsGrid from '../components/SkillsGrid.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="About — Satkar Sarvankar"
+  description="Learn about Satkar Sarvankar's journey in AI engineering, corporate experience, and technical skill set."
+>
+  <GlowTracker />
+  <Header />
+  <main class="pt-4">
+    <About />
+
+    <section class="relative px-8 py-16 sm:py-20 lg:px-12">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-12 text-center">
+          <span class="mb-4 inline-block cursor-default rounded-full bg-neon-violet/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-neon-violet ring-1 ring-neon-violet/20 transition-all duration-300 hover:bg-neon-violet/20">
+            The Journey
+          </span>
+          <h2 class="text-gradient text-3xl font-bold tracking-tight sm:text-4xl">
+            From Code to Production AI
+          </h2>
+        </div>
+        <JourneyTimeline />
+      </div>
+    </section>
+
+    <section class="relative px-8 py-16 sm:py-20 lg:px-12">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-12 text-center">
+          <span class="mb-4 inline-block cursor-default rounded-full bg-neon-green/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-neon-green ring-1 ring-neon-green/20 transition-all duration-300 hover:bg-neon-green/20">
+            Skills & Tools
+          </span>
+          <h2 class="text-gradient-alt text-3xl font-bold tracking-tight sm:text-4xl">
+            The Full AI Stack
+          </h2>
+        </div>
+        <SkillsGrid />
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

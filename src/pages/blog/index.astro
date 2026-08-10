@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GlowTracker from '../../components/GlowTracker.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BlogSection from '../../components/BlogSection.astro';
+import { getCollection } from 'astro:content';
+
+const blogPosts = await getCollection('blog');
+---
+
+<Layout
+  title="Blog — Satkar Sarvankar"
+  description="Technical deep dives into AI engineering — RAG architectures, model distillation, LLM fine-tuning, and production ML systems."
+>
+  <GlowTracker />
+  <Header />
+  <main class="pt-6">
+    <BlogSection posts={blogPosts} />
+  </main>
+  <Footer />
+</Layout>

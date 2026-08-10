@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "pubDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "impactMetric": {
+      "type": "string"
+    },
+    "impactLabel": {
+      "type": "string"
+    },
+    "githubUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "demoUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "blogUrl": {
+      "type": "string"
+    },
+    "researchUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "featured": {
+      "default": false,
+      "type": "boolean"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "pubDate",
+    "tags",
+    "impactMetric",
+    "impactLabel",
+    "githubUrl"
+  ]
+}

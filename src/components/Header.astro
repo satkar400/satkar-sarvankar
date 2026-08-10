@@ -1,0 +1,49 @@
+---
+const currentPath = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="relative z-50 px-8 py-6 lg:px-12">
+  <div class="mx-auto flex max-w-6xl items-center justify-between">
+    <a href="/" class="group flex cursor-pointer items-center gap-2.5">
+      <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-neon-cyan to-neon-violet text-sm font-bold text-white shadow-lg shadow-neon-cyan/20 transition-all duration-300 group-hover:scale-110 group-hover:shadow-neon-cyan/40">
+        SS
+      </div>
+      <span class="hidden text-sm font-semibold text-white sm:block">
+        Satkar<span class="text-slate-500">.dev</span>
+      </span>
+    </a>
+
+    <nav>
+      <ul class="flex items-center gap-1 sm:gap-0.5">
+        {links.map((link) => {
+          const isActive = currentPath === link.href ||
+            (link.href !== '/' && currentPath.startsWith(link.href));
+          return (
+            <li>
+              <a
+                href={link.href}
+                class={`relative cursor-pointer rounded-lg px-3 py-2 text-xs font-medium transition-all duration-300 sm:px-4 ${
+                  isActive
+                    ? 'text-white'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {isActive && (
+                  <span class="absolute inset-0 rounded-lg bg-white/5 ring-1 ring-white/10" />
+                )}
+                <span class="relative z-10">{link.label}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>

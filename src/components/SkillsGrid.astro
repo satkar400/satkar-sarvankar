@@ -1,0 +1,130 @@
+---
+interface Skill {
+  name: string;
+  level?: number;
+}
+
+interface SkillCategory {
+  title: string;
+  icon: string;
+  accent: string;
+  color: string;
+  skills: Skill[];
+}
+
+const categories: SkillCategory[] = [
+  {
+    title: 'Core ML / AI',
+    icon: '⟠',
+    accent: 'neon-cyan',
+    color: '#00f2fe',
+    skills: [
+      { name: 'LangChain', level: 85 },
+      { name: 'Scikit-Learn', level: 90 },
+      { name: 'PyTorch', level: 80 },
+      { name: 'Hugging Face', level: 85 },
+      { name: 'vLLM', level: 75 },
+      { name: 'Unsloth', level: 88 },
+      { name: 'PEFT', level: 82 },
+      { name: 'Ollama', level: 70 },
+    ],
+  },
+  {
+    title: 'Data & Ops',
+    icon: '⚙',
+    accent: 'neon-violet',
+    color: '#4facfe',
+    skills: [
+      { name: 'Python', level: 90 },
+      { name: 'Qdrant', level: 78 },
+      { name: 'FASTAPI', level: 85 },
+      { name: 'Docker', level: 92 },
+      { name: 'Git / Github', level: 85 },
+      { name: 'Pydantic', level: 80 },
+      { name: 'Handling latency', level: 76 },
+      { name: 'MLflow', level: 82 },
+    ],
+  },
+  {
+    title: 'Personal',
+    icon: '◈',
+    accent: 'neon-green',
+    color: '#00ff94',
+    skills: [
+      { name: 'Coding', level: 100 },
+      { name: 'Project Management', level: 88 },
+      { name: 'SDLC', level: 92 },
+      { name: 'Problem-Solving', level: 90 },
+      { name: 'Adaptability', level: 85 },
+      { name: 'Attention to Detail', level: 78 },
+      { name: 'Communication', level: 80 },
+      { name: 'Perfectionist', level: 82 },
+      
+    ],
+  },
+];
+---
+
+<div class="mx-auto max-w-6xl">
+  <div class="grid gap-8 md:grid-cols-3">
+    {
+      categories.map((cat) => (
+        <div class="group cursor-default" style={`--accent: ${cat.color}`}>
+          <div class="mb-5 flex items-center gap-3">
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-xl text-base shadow-lg transition-all duration-500 group-hover:scale-110"
+              style={`background: ${cat.color}15; color: ${cat.color}; box-shadow: 0 0 16px ${cat.color}22`}
+            >
+              {cat.icon}
+            </span>
+            <div>
+              <h3 class="text-base font-semibold transition-all duration-300" style={`color: ${cat.color}`}>
+                {cat.title}
+              </h3>
+              <span class="text-[10px] text-slate-600">{cat.skills.length} tools</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            {
+              cat.skills.map((skill) => (
+                <div
+                  class="skill-chip group/skill relative cursor-default rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                  style={`
+                    border-color: ${cat.color}22;
+                    background: ${cat.color}08;
+                    color: rgb(148,163,184);
+                    width: calc(50% - 0.5rem);
+                  `}
+                >
+                  <div class="flex items-center justify-between">
+                    <span>{skill.name}</span>
+                    <span class="text-[9px] opacity-60 transition-all duration-300" style={`color: ${cat.color}`}>{skill.level}%</span>
+                  </div>
+                  <div class="mt-1.5 h-1 overflow-hidden rounded-full" style="background: rgba(255,255,255,0.05)">
+                    <div
+                      class="h-full rounded-full transition-all duration-500"
+                      style={`
+                        width: ${skill.level}%;
+                        background: linear-gradient(90deg, ${cat.color}, ${cat.color}aa);
+                        box-shadow: 0 0 6px ${cat.color}44;
+                      `}
+                    />
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .skill-chip:hover {
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent) !important;
+    background: color-mix(in srgb, var(--accent) 15%, transparent) !important;
+    color: rgb(226, 232, 240) !important;
+  }
+</style>

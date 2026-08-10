@@ -1,0 +1,33 @@
+---
+// Modern cursor dot with smooth lag
+---
+
+<div id="cursor-dot" class="pointer-events-none fixed z-50 h-2.5 w-2.5 rounded-full bg-neon-cyan shadow-lg shadow-neon-cyan/40" style="transform: translate(-50%, -50%);"></div>
+
+<script>
+  (function () {
+    const dot = document.getElementById('cursor-dot') as HTMLDivElement;
+    if (!dot) return;
+
+    let mx = -200;
+    let my = -200;
+    let x = -200;
+    let y = -200;
+
+    function onMouseMove(e: MouseEvent) {
+      mx = e.clientX;
+      my = e.clientY;
+    }
+
+    function tick() {
+      x += (mx - x) * 0.12;
+      y += (my - y) * 0.12;
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+      requestAnimationFrame(tick);
+    }
+
+    document.addEventListener('mousemove', onMouseMove, { passive: true });
+    tick();
+  })();
+</script>

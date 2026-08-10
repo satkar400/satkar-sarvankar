@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GlowTracker from '../components/GlowTracker.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Dashboard from '../components/Dashboard.astro';
+import BlogPreview from '../components/BlogPreview.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const blogPosts = await getCollection('blog');
+---
+
+<Layout
+  title="Satkar Sarvankar — AI Engineer Portfolio"
+  description="AI Engineer architecting production-grade LLM pipelines, RAG systems, and intelligent interfaces. 4+ years shipping machine learning at scale."
+>
+  <GlowTracker />
+  <Header />
+  <main>
+    <Hero />
+    <Dashboard />
+    <BlogPreview posts={blogPosts} />
+  </main>
+  <Footer />
+</Layout>

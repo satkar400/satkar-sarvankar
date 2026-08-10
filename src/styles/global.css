@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-950: #030712;
+  --color-deep-900: #0b0f19;
+  --color-deep-800: #111827;
+  --color-deep-700: #1f2937;
+  --color-neon-cyan: #00f2fe;
+  --color-neon-violet: #4facfe;
+  --color-neon-green: #00ff94;
+  --color-neon-pink: #ff00e5;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-glass-hover: rgba(255, 255, 255, 0.1);
+
+  --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+
+  --animate-gradient-x: gradient-x 4s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-typing-cursor: blink 1s step-end infinite;
+  --animate-matrix-rain: matrix-rain 20s linear infinite;
+
+  @keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; filter: blur(4px); }
+    50% { opacity: 0.8; filter: blur(8px); }
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  @keyframes matrix-rain {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-deep-950);
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(0, 242, 254, 0.3);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-deep-950);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-neon-cyan);
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-alt {
+    background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: var(--color-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-glass-border);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.15), 0 0 40px rgba(0, 242, 254, 0.05);
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 20px rgba(79, 172, 254, 0.15), 0 0 40px rgba(79, 172, 254, 0.05);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 4s ease infinite;
+  }
+
+  .timeline-line {
+    background: linear-gradient(to bottom, transparent, var(--color-neon-cyan), transparent);
+  }
+
+  .prose-custom h2 {
+    @apply mb-4 mt-10 text-2xl font-bold text-white;
+  }
+  .prose-custom h3 {
+    @apply mb-3 mt-8 text-xl font-semibold text-white;
+  }
+  .prose-custom p {
+    @apply mb-5 leading-relaxed text-slate-300;
+  }
+  .prose-custom ul,
+  .prose-custom ol {
+    @apply mb-5 space-y-2 pl-5 text-slate-300;
+  }
+  .prose-custom li {
+    @apply leading-relaxed;
+  }
+  .prose-custom strong {
+    @apply font-semibold text-white;
+  }
+  .prose-custom code {
+    @apply rounded bg-white/5 px-1.5 py-0.5 font-mono text-sm text-neon-cyan;
+  }
+  .prose-custom pre {
+    @apply mb-6 overflow-x-auto rounded-xl border border-white/5 bg-deep-900 p-4;
+  }
+  .prose-custom pre code {
+    @apply bg-transparent p-0 text-slate-200;
+  }
+  .prose-custom a {
+    @apply text-neon-cyan underline decoration-neon-cyan/30 underline-offset-2 transition-colors hover:decoration-neon-cyan;
+  }
+  .prose-custom blockquote {
+    @apply mb-6 border-l-2 border-neon-cyan/30 pl-4 italic text-slate-400;
+  }
+}

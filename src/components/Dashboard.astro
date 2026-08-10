@@ -1,0 +1,189 @@
+---
+---
+
+<section class="relative overflow-hidden px-8 py-14 sm:py-16 lg:px-12">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-10 text-center">
+      <span class="mb-4 inline-block cursor-default rounded-full bg-neon-green/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-neon-green ring-1 ring-neon-green/20 transition-all duration-300 hover:bg-neon-green/20">
+        Impact Dashboard
+      </span>
+      <h2 class="text-gradient-alt text-3xl font-bold tracking-tight sm:text-4xl">
+        Measurable Impact Across the Board
+      </h2>
+    </div>
+
+    <!-- Single unified glass card -->
+    <div class="glass relative mx-auto max-w-5xl rounded-2xl border border-white/5 p-6 sm:p-8 transition-all duration-500 hover:border-neon-green/20 hover:shadow-xl hover:shadow-neon-green/5">
+      
+      <!-- Image placeholder row -->
+      <div class="mb-8 flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <div class="relative h-20 w-20 flex-shrink-0 sm:h-24 sm:w-24">
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-neon-cyan to-neon-violet p-[2px]">
+            <div class="flex h-full w-full items-center justify-center rounded-full bg-deep-950">
+              <img
+                src="/images/homepage/profile.jpg"
+                alt="Satkar Sarvankar"
+                class="h-full w-full rounded-full object-cover object-top"
+                onerror="this.parentElement.innerHTML='<span class=\'text-2xl font-bold text-gradient\'>SS</span>'"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="text-center sm:text-left">
+          <div class="text-lg font-semibold text-white">Satkar Sarvankar</div>
+          <div class="text-xs text-slate-400">AI Engineer · 1+ yrs · 10+ models shipped</div>
+        </div>
+      </div>
+
+      <!-- Metrics grid (2x2) -->
+      <div class="mb-6 grid gap-4 sm:grid-cols-2">
+        <!-- Kaggle -->
+        <div class="group cursor-default rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all duration-500 hover:border-amber-500/30 hover:shadow-sm hover:shadow-amber-500/10">
+          <div class="mb-2 flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/10 text-sm transition-all duration-300 group-hover:scale-110">🏆</span>
+            <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Kaggle</span>
+          </div>
+          <div class="mb-0.5 text-lg font-bold text-white group-hover:text-amber-400">Kaggle Expert</div>
+          <div class="mb-2 text-[10px] text-slate-500">2x Bronze Medalist • Top 5%</div>
+          <div class="flex items-end gap-1">
+            {[56, 40, 64, 76, 48, 52].map((h) => (
+              <div class="h-10 w-6 rounded-t-sm bg-gradient-to-t from-amber-500/30 to-amber-500/10 transition-all duration-500 group-hover:from-amber-500/50" style={`height: ${h * 0.55}%`}></div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Research Papers -->
+        <div class="group cursor-default rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all duration-500 hover:border-neon-violet/30 hover:shadow-sm hover:shadow-neon-violet/10">
+          <div class="mb-2 flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-500/10 text-sm transition-all duration-300 group-hover:scale-110">⭐</span>
+            <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Research Papers</span>
+          </div>
+          <div class="mb-0.5 text-lg font-bold text-white group-hover:text-neon-violet">5+ Papers Implemented</div>
+          <div class="mb-1.5 text-[10px] text-slate-500">Published on Arvix</div>
+          <div class="flex items-center gap-1.5">
+            <div class="flex flex-1 gap-0.5">
+              {Array.from({ length: 15 }, (_, i) => (
+                <div class={`h-3 flex-1 rounded-sm transition-all duration-500 ${Math.random() > 0.4 ? 'bg-neon-violet/30 group-hover:bg-neon-violet/50' : 'bg-white/5'}`} />
+              ))}
+            </div>
+            <span class="text-[9px] text-slate-600">activity</span>
+          </div>
+        </div>
+
+        <!-- Large Language Models -->
+        <div class="group cursor-default rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all duration-500 hover:border-neon-green/30 hover:shadow-sm hover:shadow-neon-green/10">
+          <div class="mb-2 flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/10 text-sm transition-all duration-300 group-hover:scale-110">🚀</span>
+            <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Fine Tuning</span>
+          </div>
+          <div class="mb-0.5 text-lg font-bold text-white group-hover:text-neon-green">8B Parameter</div>
+          <div class="mb-2 text-[10px] text-slate-500">4+ Models • Benchmarks</div>
+          <div class="flex items-end gap-2">
+            {[['LoRA', 28], ['QLoRA', 40], ['DPO', 56], ['ORPO', 44]].map(([yr, h]) => (
+              <div class="flex flex-1 flex-col items-center gap-0.5">
+                <div class="w-full rounded-t-sm bg-gradient-to-t from-neon-green/30 to-transparent transition-all duration-500 group-hover:from-neon-green/50" style={`height: ${h * 0.6}px`}></div>
+                <span class="text-[9px] text-slate-600">{yr}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Docker -->
+        <div class="group cursor-default rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all duration-500 hover:border-neon-pink/30 hover:shadow-sm hover:shadow-neon-pink/10">
+          <div class="mb-2 flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-pink-500/10 text-sm transition-all duration-300 group-hover:scale-110">📦</span>
+            <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Docker</span>
+          </div>
+          <div class="mb-0.5 text-lg font-bold text-white group-hover:text-neon-pink">50+ Pulls</div>
+          <div class="mb-2 text-[10px] text-slate-500">Recommendation System</div>
+          <div class="relative flex h-12 items-center gap-3">
+            <div class="relative flex h-12 w-12 items-center justify-center">
+              <svg class="h-12 w-12 -rotate-90" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2.5" />
+                <circle cx="18" cy="18" r="15.5" fill="none" stroke="#ff00e5" stroke-width="2.5" stroke-dasharray="97.4" stroke-dashoffset="14.6" stroke-linecap="round" opacity="0.8" class="transition-all duration-700 group-hover:opacity-100" />
+              </svg>
+              <span class="absolute text-xs font-bold text-white">87%</span>
+            </div>
+            <div class="flex-1">
+              <div class="h-1.5 rounded-full bg-white/5">
+                <div class="h-full w-[87%] rounded-full bg-gradient-to-r from-neon-pink to-neon-cyan transition-all duration-700 group-hover:w-[92%]" />
+              </div>
+              <span class="mt-0.5 block text-[9px] text-slate-600">Adoption Rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beyond the Code divider -->
+      <div class="mb-4 flex items-center gap-3">
+        <div class="h-px flex-1 bg-white/5"></div>
+        <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Beyond the Code</span>
+        <div class="h-px flex-1 bg-white/5"></div>
+      </div>
+
+      <!-- Hobbies row (compact) -->
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="group cursor-default rounded-lg border border-white/5 bg-white/[0.02] p-3 transition-all duration-500 hover:border-orange-500/30">
+          <div class="flex items-center gap-2">
+            <span class="text-sm">🎸</span>
+            <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Musician</span>
+          </div>
+          <div class="mt-1 text-sm font-semibold text-white group-hover:text-orange-400">Guitarist</div>
+          <div class="mt-1 flex items-center gap-1.5">
+            <div class="flex h-5 flex-1 items-end gap-px">
+              {[35, 55, 75, 45, 85, 60].map((h) => (
+                <div class="flex-1 rounded-t-sm bg-gradient-to-t from-orange-500/30 to-orange-500/10" style={`height: ${h * 0.3}%`} />
+              ))}
+            </div>
+            <span class="text-[9px] text-slate-600">Beginner</span>
+          </div>
+        </div>
+
+        <div class="group cursor-default rounded-lg border border-white/5 bg-white/[0.02] p-3 transition-all duration-500 hover:border-sky-500/30">
+          <div class="flex items-center gap-2">
+            <span class="text-sm">🍿</span>
+            <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Binge Watcher</span>
+          </div>
+          <div class="mt-1 text-sm font-semibold text-white group-hover:text-sky-400">20+ Series</div>
+          <div class="mt-1 flex items-center gap-1.5">
+            <div class="flex flex-1 gap-px">
+              {[1, 2, 3, 4, 5, 6, 7].map((_, i) => (
+                <div class={`h-1.5 flex-1 rounded-full ${i < 5 ? 'bg-sky-500/40' : 'bg-white/5'}`} />
+              ))}
+            </div>
+            <span class="text-[9px] text-slate-600">pace</span>
+          </div>
+        </div>
+
+        <div class="group cursor-default rounded-lg border border-white/5 bg-white/[0.02] p-3 transition-all duration-500 hover:border-emerald-500/30">
+          <div class="flex items-center gap-2">
+            <span class="text-sm">✈️</span>
+            <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Travel</span>
+          </div>
+          <div class="mt-1 text-sm font-semibold text-white group-hover:text-emerald-400">7+ States</div>
+          <div class="mt-1 relative flex h-6 items-center">
+            {[12, 30, 48, 55, 70, 85].map((x, i) => (
+              <div class="absolute h-1.5 w-1.5 rounded-full bg-emerald-500/40" style={`left: ${x}%; top: ${i % 2 === 0 ? '0%' : '60%'}`} />
+            ))}
+            <svg class="h-full w-full opacity-20" viewBox="0 0 100 40">
+              <path d="M5 30 Q20 10 35 25 Q50 40 65 15 Q80 5 95 20" fill="none" stroke="#10b981" stroke-width="0.5" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="group cursor-default rounded-lg border border-white/5 bg-white/[0.02] p-3 transition-all duration-500 hover:border-purple-500/30">
+          <div class="flex items-center gap-2">
+            <span class="text-sm">🎨</span>
+            <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Art</span>
+          </div>
+          <div class="mt-1 text-sm font-semibold text-white group-hover:text-purple-400">20+ Sketches</div>
+          <div class="mt-1 flex gap-px">
+            {['#a78bfa', '#f472b6', '#34d399', '#fbbf24', '#f87171', '#60a5fa'].map((c) => (
+              <div class="h-4 flex-1 rounded-sm transition-all duration-300 group-hover:scale-y-110" style={`background: ${c}`} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
