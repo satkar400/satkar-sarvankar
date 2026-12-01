@@ -3,7 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import GlowTracker from '../../components/GlowTracker.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
+import fineTuningBanner from '../../assets/images/blog/fine_tuning_llm.jpg';
+import recommenderBanner from '../../assets/images/blog/recommender_system.jpg';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -15,6 +18,12 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const localBanners: Record<string, ImageMetadata> = {
+  '/images/blog/fine_tuning_llm.jpg': fineTuningBanner,
+  '/images/blog/recommender_system.jpg': recommenderBanner,
+};
+const banner = post.data.bannerImage;
+const localBanner = banner ? localBanners[banner] : undefined;
 ---
 
 <Layout
@@ -25,18 +34,35 @@ const { Content } = await render(post);
   <Header />
   <main>
     <article>
-      {post.data.bannerImage && (
+      {banner && (
         <div class="relative flex h-[40vh] min-h-[300px] items-end overflow-hidden sm:h-[50vh]">
-          <img
-            src={post.data.bannerImage}
-            alt={post.data.bannerAlt || post.data.title}
-            class="absolute inset-0 h-full w-full object-contain transition-all duration-700 hover:scale-105"
-          />
+          {localBanner ? (
+            <Image
+              src={localBanner}
+              alt={post.data.bannerAlt || post.data.title}
+              widths={[768, 1200, 1600]}
+              sizes="100vw"
+              format="webp"
+              quality={78}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-contain transition-all duration-700 hover:scale-105"
+            />
+          ) : (
+            <img
+              src={banner}
+              alt={post.data.bannerAlt || post.data.title}
+              class="absolute inset-0 h-full w-full object-contain transition-all duration-700 hover:scale-105"
+              loading="eager"
+              decoding="async"
+            />
+          )}
           <div class="absolute inset-0 bg-gradient-to-t from-deep-950 via-deep-950/50 to-transparent" />
         </div>
       )}
 
-      <div class={`mx-auto max-w-3xl px-8 lg:px-12 ${post.data.bannerImage ? '-mt-24 relative z-10' : 'pt-32'}`}>
+      <div class={`mx-auto max-w-3xl px-8 lg:px-12 ${banner ? '-mt-24 relative z-10' : 'pt-32'}`}>
         <div class="glass mb-8 inline-flex items-center gap-2 rounded-lg border border-white/5 px-4 py-2 transition-all duration-300 hover:border-neon-cyan/30">
           <a href="/blog" class="flex cursor-pointer items-center gap-1.5 text-xs text-slate-400 transition-colors hover:text-neon-cyan">
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" /></svg>

@@ -2,32 +2,62 @@
 // Modern cursor dot with smooth lag
 ---
 
-<div id="cursor-dot" class="pointer-events-none fixed z-50 h-2.5 w-2.5 rounded-full bg-neon-cyan shadow-lg shadow-neon-cyan/40" style="transform: translate(-50%, -50%);"></div>
+<div id="cursor-dot" class="pointer-events-none fixed z-50 hidden h-2.5 w-2.5 rounded-full bg-neon-cyan shadow-lg shadow-neon-cyan/40" style="transform: translate(-50%, -50%);"></div>
 
 <script>
-  (function () {
-    const dot = document.getElementById('cursor-dot') as HTMLDivElement;
+  (() => {
+    const dot = document.getElementById('cursor-dot') as HTMLDivElement | null;
     if (!dot) return;
 
+    const finePointer = window.matchMedia('(pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let mx = -200;
     let my = -200;
     let x = -200;
     let y = -200;
+    let raf = 0;
+    let active = false;
 
-    function onMouseMove(e: MouseEvent) {
+    const onMouseMove = (e: MouseEvent) => {
       mx = e.clientX;
       my = e.clientY;
-    }
+    };
 
-    function tick() {
+    const tick = () => {
       x += (mx - x) * 0.12;
       y += (my - y) * 0.12;
-      dot.style.left = x + 'px';
-      dot.style.top = y + 'px';
-      requestAnimationFrame(tick);
-    }
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
+      raf = requestAnimationFrame(tick);
+    };
 
-    document.addEventListener('mousemove', onMouseMove, { passive: true });
-    tick();
+    const stop = () => {
+      if (!active) return;
+      active = false;
+      cancelAnimationFrame(raf);
+      document.removeEventListener('mousemove', onMouseMove);
+      dot.classList.add('hidden');
+    };
+
+    const start = () => {
+      if (active || !finePointer.matches || reducedMotion.matches) return;
+      active = true;
+      dot.classList.remove('hidden');
+      document.addEventListener('mousemove', onMouseMove, { passive: true });
+      raf = requestAnimationFrame(tick);
+    };
+
+    const update = () => {
+      if (finePointer.matches && !reducedMotion.matches) start();
+      else stop();
+    };
+
+    update();
+    finePointer.addEventListener('change', update);
+    reducedMotion.addEventListener('change', update);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else update();
+    });
   })();
 </script>

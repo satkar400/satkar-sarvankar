@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import type { ProjectEntry } from '../types';
 
 interface Props {
@@ -6,15 +5,9 @@ interface Props {
   index: number;
 }
 
-export default function ProjectCard({ project, index }: Props) {
+export default function ProjectCard({ project }: Props) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative cursor-default overflow-hidden rounded-2xl border border-white/5 bg-deep-900/50 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-neon-cyan/30 hover:shadow-xl hover:shadow-neon-cyan/10 sm:p-8"
-    >
+    <article className="group relative cursor-default overflow-hidden rounded-2xl border border-white/5 bg-deep-900/50 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-neon-cyan/30 hover:shadow-xl hover:shadow-neon-cyan/10 sm:p-8">
       <div className="absolute top-0 right-0 z-10 rounded-bl-2xl bg-gradient-to-br from-neon-cyan/20 to-neon-violet/20 px-4 py-2 transition-all duration-300 group-hover:from-neon-cyan/30 group-hover:to-neon-violet/30">
         <span className="text-lg font-bold text-neon-cyan">{project.data.impactMetric}</span>
         <span className="ml-1.5 text-xs text-slate-400">{project.data.impactLabel}</span>
@@ -82,6 +75,6 @@ export default function ProjectCard({ project, index }: Props) {
           </a>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }

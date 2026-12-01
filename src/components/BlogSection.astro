@@ -1,11 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import type { BlogEntry } from '../types';
+import fineTuningBanner from '../assets/images/blog/fine_tuning_llm.jpg';
+import recommenderBanner from '../assets/images/blog/recommender_system.jpg';
 
 export interface Props {
   posts: BlogEntry[];
 }
 
 const { posts } = Astro.props;
+const localBanners: Record<string, ImageMetadata> = {
+  '/images/blog/fine_tuning_llm.jpg': fineTuningBanner,
+  '/images/blog/recommender_system.jpg': recommenderBanner,
+};
 ---
 
 <section class="relative overflow-hidden px-8 py-16 sm:py-20 lg:px-12">
@@ -24,19 +31,34 @@ const { posts } = Astro.props;
         posts.map((post) => {
           const slug = post.id;
           const banner = post.data.bannerImage;
+          const localBanner = banner ? localBanners[banner] : undefined;
           return (
             <a href={`/blog/${slug}`} class="group block cursor-pointer">
               <article class="glass relative overflow-hidden rounded-xl border border-white/5 transition-all duration-500 hover:-translate-y-1 hover:border-neon-violet/30 hover:shadow-xl hover:shadow-neon-violet/10">
                 <div class="flex flex-col sm:flex-row">
                   {banner && (
                     <div class="relative h-28 w-full flex-shrink-0 overflow-hidden sm:h-auto sm:w-44">
-                      <img
-                        src={banner}
-                        alt={post.data.bannerAlt || post.data.title}
-                        class="relative z-10 h-full w-full object-cover transition-all duration-700 group-hover:scale-105"
-                        loading="lazy"
-                        onerror="this.style.display='none'"
-                      />
+                      {localBanner ? (
+                        <Image
+                          src={localBanner}
+                          alt={post.data.bannerAlt || post.data.title}
+                          widths={[352, 704]}
+                          sizes="(min-width: 640px) 176px, 100vw"
+                          format="webp"
+                          quality={76}
+                          loading="lazy"
+                          decoding="async"
+                          class="relative z-10 h-full w-full object-cover transition-all duration-700 group-hover:scale-105"
+                        />
+                      ) : (
+                        <img
+                          src={banner}
+                          alt={post.data.bannerAlt || post.data.title}
+                          class="relative z-10 h-full w-full object-cover transition-all duration-700 group-hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
                       <div class="absolute inset-0 bg-gradient-to-r from-deep-950 via-deep-950/40 to-transparent sm:bg-gradient-to-l sm:from-deep-950 sm:via-deep-950/60 sm:to-transparent" />
                     </div>
                   )}

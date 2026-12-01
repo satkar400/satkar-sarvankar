@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import TypingWidget from './TypingWidget';
+import profileImage from '../assets/images/homepage/profile.jpg';
 ---
 
 <section class="relative flex min-h-[85vh] items-center overflow-hidden px-8 pt-20 pb-16 lg:px-12">
@@ -18,7 +20,7 @@ import TypingWidget from './TypingWidget';
       </h1>
 
       <p class="mb-4 text-base text-slate-300 sm:text-lg">
-        Specializing in <TypingWidget client:load />
+        Specializing in <TypingWidget client:idle />
       </p>
 
       <p class="mb-7 text-base leading-relaxed text-slate-400 sm:text-lg">
@@ -37,6 +39,7 @@ import TypingWidget from './TypingWidget';
         <a
           href="/resume.pdf"
           target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/10 px-8 py-3 text-sm font-medium text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-neon-cyan/30 hover:text-neon-cyan hover:shadow-lg hover:shadow-neon-cyan/10 focus-visible:ring-2 focus-visible:ring-neon-cyan"
         >
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
@@ -60,11 +63,17 @@ import TypingWidget from './TypingWidget';
       <div class="relative mx-auto h-44 w-44 sm:h-52 sm:w-52 lg:h-60 lg:w-60">
         <div class="absolute inset-0 rounded-full bg-gradient-to-br from-neon-cyan to-neon-violet p-[2px]">
           <div class="flex h-full w-full items-center justify-center rounded-full bg-deep-950 p-2 overflow-hidden">
-            <img
-              src="/images/homepage/profile.jpg"
+            <Image
+              src={profileImage}
               alt="Satkar Sarvankar"
+              widths={[176, 208, 240, 352, 416, 480]}
+              sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 176px"
+              format="webp"
+              quality={78}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
               class="h-full w-full rounded-full object-cover object-top transition-all duration-500 hover:scale-105"
-              onerror="this.parentElement.innerHTML='<span class=\'text-5xl font-bold text-gradient\'>SS</span>'"
             />
           </div>
         </div>

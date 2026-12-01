@@ -3,23 +3,30 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "bash scripts/with-node.sh astro dev",
+    "build": "bash scripts/with-node.sh astro build",
+    "preview": "bash scripts/with-node.sh astro preview",
+    "check": "bash scripts/with-node.sh astro check",
+    "astro": "bash scripts/with-node.sh astro"
   },
   "dependencies": {
-    "@astrojs/react": "^6.0.1",
-    "@tailwindcss/vite": "^4.3.2",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "astro": "^7.0.6",
-    "framer-motion": "^12.42.2",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "tailwindcss": "^4.3.2"
+    "@astrojs/react": "7.1.9",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "astro": "7.4.13",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@astrojs/compiler-rs": "0.4.1"
   }
 }

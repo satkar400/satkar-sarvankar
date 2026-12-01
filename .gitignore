@@ -4,6 +4,10 @@ node_modules/
 # Build Output
 dist/
 .output/
+.astro/
+
+# Netlify local artifacts
+.netlify/
 
 # Python Cache & Bytecode
 __pycache__/
