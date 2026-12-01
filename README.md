@@ -2,7 +2,7 @@
 
 ## Project Summary
 
-This repository is a static portfolio site for Satkar Sarvankar, an AI engineer focused on production LLMs, RAG pipelines, fine-tuning, and related machine learning systems. It is intended for recruiters, engineers, researchers, and collaborators who want to review projects, read technical writing, and get in touch.
+This repository is a static portfolio site for myself, I am an AI engineer focused on production LLMs, RAG pipelines, fine-tuning, and related machine learning systems. This site is intended for recruiters, engineers, researchers, and collaborators who want to review projects, read technical writing, and get in touch.
 
 The site is built as an Astro static site. Astro renders pages at build time, React is used for one small client island and for server-rendered project cards, and Tailwind CSS provides styling. Blog posts and projects are stored as Markdown with Zod-validated frontmatter through Astro content collections. Images are optimized with `astro:assets`, and deployment is configured for Netlify with security headers and cache rules.
 
@@ -36,14 +36,6 @@ All npm scripts call `bash scripts/with-node.sh`, which loads nvm if `$NVM_DIR/n
 npm install
 ```
 
-### Environment variables and services
-
-- There is no `.env` file and no `.env.example` file in this repository.
-- `.gitignore` ignores `.env` and `.env.local`.
-- No `import.meta.env`, `process.env`, or `PUBLIC_` variables are used in `src/`.
-- No database or local service setup is required.
-- The contact form posts to the hardcoded Formspree endpoint in `src/components/Contact.astro`. No Formspree-specific environment variables or settings are stored in the repository.
-
 ### Development commands
 
 | Command | Action |
@@ -58,9 +50,6 @@ npm install
 | `npm run preview` | Previews the production build locally. |
 | `npm run astro -- --help` | Shows Astro CLI help. |
 
-### Tests and linting
-
-This repository does not define a `test` script, a `lint` script, or test/lint configuration files. Use `npm run check` as the available validation command before building.
 
 ## Project Structure
 
@@ -163,33 +152,6 @@ src/components/
 - `src/components/GlowTracker.astro` runs a small vanilla script only for fine pointers without reduced motion, and stops on hidden tabs.
 - `Image` from `astro:assets` is used in `Hero.astro`, `Dashboard.astro`, `BlogSection.astro`, and `src/pages/blog/[...slug].astro` to generate responsive WebP variants.
 
-## Recent / Notable Improvements & Roadmap / Notes
-
-### Recent improvements visible in the current codebase
-
-- Pinned framework and tooling versions in `package.json`, including Astro `7.4.13`, React `19.3.1`, Tailwind CSS `4.3.5`, TypeScript `6.0.3`, and `@astrojs/check` `0.9.12`.
-- Added `npm run check`, strict TypeScript config, and an npm override for `@astrojs/compiler-rs` `0.4.1`.
-- Added `.nvmrc` and `scripts/with-node.sh` so npm scripts can run under the intended Node version when nvm is available.
-- Added Netlify security headers, HSTS, CSP, cross-origin policies, and path-based cache rules.
-- Replaced unoptimized profile and blog image usage with responsive WebP generation through `astro:assets`.
-- Removed `framer-motion`; `TypingWidget` now hydrates with `client:idle`, and project cards render statically.
-- Added the typed updates feed and rendered it on the homepage.
-- Hardened the contact form with field limits, autocomplete hints, validation, honeypot, reduced failure detail, and aria-live status.
-- Made the cursor effect respect fine-pointer and reduced-motion preferences and clean up listeners.
-- Recent git history includes: `d471445 Delete src/content/projects/fine-tuning.md`, `d34eb08 resume updated`, `7763e75 profile image replaced`, `1e4caae AniRec links Updated`, `354b0af ver-1.0`, and `756af9f Initial commit`.
-
-### Caveats and next steps
-
-- `astro.config.mjs` still uses `site: 'https://satkar-sarvankar.github.io'`, while deployment is configured through `netlify.toml`. Align this with the real production domain.
-- Formspree is configured only through the hardcoded form action in `src/components/Contact.astro`. Configure spam protection in the Formspree service if needed.
-- `src/data/updates.ts` links to `/blog/fine-tuning-qwen-3B-guide`, while the generated blog slug is lowercase `fine-tuning-qwen-3b-guide`. Case-sensitive hosting may return 404 for that link.
-- The `featured` and `draft` collection fields are defined but not used to filter or sort content. Blog posts are not sorted by publication date in the current pages.
-- Image sources are duplicated between `src/assets/images/` and `public/images/`. New banner paths must be added to the local maps in `BlogSection.astro` and `src/pages/blog/[...slug].astro` to receive optimized assets.
-- The CSP in `netlify.toml` still allows `'unsafe-inline'` for scripts and styles.
-- `scripts/with-node.sh` does not fail if nvm is missing or the requested Node version is unavailable.
-- Generated `.astro/` files are present in the repository; `.astro/dev.log` is ignored.
-- No CI workflow, custom 404 page, sitemap, RSS feed, `robots.txt`, analytics, authentication, or CMS configuration was found.
-- Homepage metadata says `4+ years` while `Hero.astro` displays `1+ yrs exp`; align that copy if needed.
 
 ## Learn More
 
